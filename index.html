@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rosario Balladares</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Layout: a hero sentence with coloured pills (her reference), a grid of
+   numbered project covers, a full-screen case that opens on click, contact.
+   Single warm look on purpose: cream paper, plum ink, her orange and lilac. */
+:root {
+  --paper: #F7F0E4;     /* cream ground */
+  --paper-2: #EFE5D4;   /* a shade deeper: image wells, hovers */
+  --card: #FFFDF8;      /* the white pill */
+  --ink: #2B1726;       /* plum-black text */
+  --ink-soft: #6E5A66;  /* secondary text */
+  --plum: #6A2A5C;      /* from her deck */
+  --orange: #E8511E;    /* from her RB logo, approximate */
+  --lilac: #C4B5DC;     /* from her RB logo, approximate */
+  --line: #DCCDBA;
+  --display: "Lora", "Iowan Old Style", Georgia, serif;
+  --text: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--text); overflow-x: hidden; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.wrap {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 1440px; margin: 0 auto;
+}
+@media (min-width: 900px) {
+  .wrap { padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); }
+}
+.label { font: 600 12px/1.2 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* ---------- top bar ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.logo { display: block; height: 32px; width: auto; flex: none; }
+.brand .label { color: var(--plum); white-space: nowrap; }
+.bar-right { display: flex; align-items: center; gap: 20px; }
+.bar nav { display: flex; gap: 20px; }
+.bar nav a { font-weight: 500; font-size: 15px; text-decoration: none; }
+.bar nav a:hover { color: var(--orange); }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; padding: 2px; background: var(--card); }
+.lang button { border: 0; background: none; border-radius: 99px; padding: 5px 10px; font-size: 13px; font-weight: 600; letter-spacing: .06em; cursor: pointer; color: var(--ink-soft); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (max-width: 640px) {
+  .bar nav, .brand .label { display: none; }
+}
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; }
+.glow {
+  position: absolute; width: 44vmax; height: 44vmax; left: 0; top: 0; border-radius: 50%;
+  background: radial-gradient(circle, var(--lilac) 0%, color-mix(in srgb, var(--lilac) 35%, transparent) 40%, transparent 70%);
+  pointer-events: none; opacity: .7; transform: translate(45vw, -8vmax); will-change: transform;
+}
+.hero .wrap { position: relative; padding-block: 48px 64px; display: grid; gap: 28px; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-soft); }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px color-mix(in srgb, var(--orange) 20%, transparent); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--orange) 0%, transparent); } }
+.hero h1 {
+  margin: 0; font: 400 clamp(38px, 6.2vw, 92px)/1.14 var(--display);
+  letter-spacing: -.025em; max-width: 15em;
+}
+.hero h1 .line { display: block; }
+.pill {
+  display: inline-block; vertical-align: .08em;
+  font: 500 .6em/1 var(--display); letter-spacing: -.01em;
+  padding: .32em .62em .38em; border-radius: 99px; margin-inline: .08em;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  will-change: transform;
+}
+.pill.name { background: var(--card); box-shadow: 0 10px 30px -14px rgba(43, 23, 38, .35); }
+.pill.dark { background: var(--plum); color: var(--paper); }
+.pill.hot { background: var(--orange); color: #fff; }
+.pill.out { border: 1.5px solid var(--ink); }
+.hero h1 em { font-style: italic; color: var(--plum); }
+.hero .sub { margin: 0; max-width: 46ch; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink-soft); }
+.cta {
+  justify-self: start; display: inline-flex; align-items: center; gap: 14px;
+  background: var(--lilac); border-radius: 99px; padding: 8px 8px 8px 22px;
+  text-decoration: none; font-weight: 600;
+  box-shadow: 0 12px 30px -14px color-mix(in srgb, var(--plum) 70%, transparent);
+  transition: transform .2s;
+}
+.cta span { width: 36px; height: 36px; border-radius: 50%; background: var(--card); display: grid; place-items: center; transition: transform .2s; }
+.cta:hover { transform: translateY(-2px); }
+.cta:hover span { transform: rotate(45deg); }
+@media (min-width: 900px) { .hero .wrap { padding-block: 88px 96px; gap: 32px; } }
+
+/* ---------- work grid ---------- */
+.work { padding-block: 24px 80px; display: grid; gap: 28px; }
+.work-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
+.work-head h2 { margin: 0; font: 400 clamp(30px, 3.6vw, 52px)/1 var(--display); letter-spacing: -.02em; }
+.grid { display: grid; gap: 40px 28px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
+.card { all: unset; cursor: pointer; display: grid; gap: 14px; min-width: 0; }
+.card:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; border-radius: 8px; }
+.cover { position: relative; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 8px; overflow: hidden; background: var(--paper-2); }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.cover .open {
+  position: absolute; right: 14px; bottom: 14px; background: var(--card); border-radius: 99px;
+  padding: 8px 14px; font-size: 14px; font-weight: 600; opacity: 0; transform: translateY(8px);
+  transition: opacity .25s, transform .25s;
+}
+.card:hover .cover img, .card:focus-visible .cover img { transform: scale(1.04); }
+.card:hover .open, .card:focus-visible .open { opacity: 1; transform: none; }
+.card-meta { display: grid; grid-template-columns: 3.2ch 1fr; gap: 4px 12px; align-items: baseline; }
+.card-meta .num { font: 600 13px/1 var(--text); color: var(--orange); font-variant-numeric: tabular-nums; }
+.card-meta h3 { margin: 0; font: 500 clamp(24px, 2.4vw, 32px)/1.1 var(--display); letter-spacing: -.015em; }
+.card-meta p { grid-column: 2; margin: 0; font-size: 15px; color: var(--ink-soft); }
+.motion-cover { background: var(--plum); display: grid; place-content: center; text-align: center; color: var(--paper); }
+.motion-cover .word { font: italic 400 clamp(36px, 5vw, 64px)/1 var(--display); }
+.motion-cover .orbit { position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--orange); left: 50%; top: 50%; animation: orbit 9s linear infinite; }
+@keyframes orbit { from { transform: translate(-50%, -50%) rotate(0) translateX(55%); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(55%); } }
+
+/* ---------- case view ---------- */
+dialog.case {
+  width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0;
+  background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
+}
+dialog.case::backdrop { background: var(--plum); }
+dialog.case[open] { animation: rise .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes rise { from { transform: translateY(24px); opacity: .4; } }
+.case-bar { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.case-bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px; }
+.pill-btn { border: 1px solid var(--ink); background: var(--card); border-radius: 99px; padding: 8px 16px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.pill-btn:hover { background: var(--ink); color: var(--paper); }
+.case-body { padding-block: 40px 80px; display: grid; gap: 48px; }
+.case-head { display: grid; gap: 18px; }
+.case-head .kicker { display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; }
+.case-head .kicker .num { font: 600 13px/1 var(--text); color: var(--orange); }
+.case-head h2 { margin: 0; font: 400 clamp(40px, 6vw, 88px)/1.02 var(--display); letter-spacing: -.03em; max-width: 14em; text-wrap: balance; }
+.case-head h2 em { font-style: italic; color: var(--plum); }
+.overview { display: grid; gap: 28px; }
+.overview .paras { display: grid; gap: 14px; max-width: 60ch; font-size: clamp(17px, 1.4vw, 20px); }
+.overview .paras p { margin: 0; }
+.facts { display: grid; gap: 16px; align-content: start; margin: 0; }
+.facts div { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 4px; }
+.facts dt { font: 600 12px/1.2 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.facts dd { margin: 0; }
+@media (min-width: 900px) { .overview { grid-template-columns: 7fr 4fr; gap: 64px; } }
+.shot { margin: 0; border-radius: 8px; overflow: hidden; background: var(--paper-2); }
+.shot img, .shot video { display: block; width: 100%; height: auto; }
+.gallery.fill .shot:not(.wide) { aspect-ratio: 1; } .gallery.fill .shot:not(.wide) img { height: 100%; object-fit: cover; }
+/* mockups: a page and an email drawn in windows; the screen scrolls with the wheel, a swipe or the arrows */
+.mockups { display: grid; gap: 16px; }
+.mock-stage { background: var(--paper-2); border-radius: 8px; padding: clamp(20px, 4vw, 56px); display: grid; }
+.browser { position: relative; background: var(--card); border-radius: 10px; overflow: hidden; box-shadow: 0 24px 48px -24px rgb(43 23 38 / .35); }
+.browser .chrome { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.browser .chrome i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.browser .chrome b { flex: 1; height: 18px; margin-left: 10px; border-radius: 9px; background: var(--paper); }
+.browser .screen { aspect-ratio: 16 / 10; }
+.mail .head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.mail .head i { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--line); }
+.mail .head span { display: grid; gap: 6px; flex: 1; }
+.mail .head b { height: 10px; width: 40%; border-radius: 5px; background: var(--line); }
+.mail .head b + b { width: 65%; background: var(--paper); }
+.screen { display: block; overflow-y: auto; scrollbar-width: thin; background: #fff; outline-offset: 4px; }
+.screen img { display: block; width: 100%; height: auto; }
+.arrows { position: absolute; right: 14px; bottom: 14px; display: grid; gap: 8px; }
+.arrows button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--card); color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; box-shadow: 0 8px 20px -8px rgb(43 23 38 / .45); }
+.arrows button:hover { background: var(--paper-2); }
+.arrows button:disabled { opacity: .45; cursor: default; background: var(--card); }
+/* logo construction: shield + circle = symbol, then the whole logotype, centered; 10 s loop.
+   Under reduced motion it rests as the equation. */
+.construct { display: block; width: min(100%, 860px); margin: 24px auto; overflow: visible; }
+.construct * { transform-box: fill-box; transform-origin: center; }
+.construct .isog { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { .construct .wm { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .construct .sh { animation: c-shield 10s cubic-bezier(.5, 0, .2, 1) infinite; }
+  .construct .ci { animation: c-circle 10s cubic-bezier(.5, 0, .2, 1) infinite; }
+  .construct .op { animation: c-op 10s ease infinite; }
+  .construct .ip { animation: c-part 10s cubic-bezier(.2, .7, .2, 1) infinite; }
+  .construct .ip2 { animation-delay: .15s; } .construct .ip3 { animation-delay: .3s; }
+  .construct .io { animation: c-line 10s ease infinite; stroke-dasharray: 1; }
+  .construct .isog { animation: c-move 10s cubic-bezier(.6, 0, .2, 1) infinite; }
+  .construct .wm { animation: c-word 10s cubic-bezier(.2, .7, .2, 1) infinite; }
+}
+@keyframes c-shield { 0% { opacity: 0; transform: translateX(-40px); } 7%, 26% { opacity: 1; transform: none; } 40% { opacity: 0; transform: translate(688px, 0) scale(.6); } 100% { opacity: 0; } }
+@keyframes c-circle { 0%, 7% { opacity: 0; transform: scale(.4); } 14%, 26% { opacity: 1; transform: none; } 40% { opacity: 0; transform: translate(358px, 0) scale(2.2); } 100% { opacity: 0; } }
+@keyframes c-op { 0%, 9% { opacity: 0; } 16%, 26% { opacity: 1; } 34%, 100% { opacity: 0; } }
+@keyframes c-part { 0%, 31% { opacity: 0; transform: scale(.85) rotate(-25deg); } 43%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes c-line { 0%, 38% { opacity: 0; stroke-dashoffset: 1; } 40% { opacity: 1; stroke-dashoffset: 1; } 52%, 92% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+@keyframes c-move { 0%, 56% { transform: none; } 68%, 100% { transform: translate(43px, 45px) scale(.5605) translate(-659px, 0); } }
+@keyframes c-word { 0%, 64% { opacity: 0; transform: translateX(-24px); } 76%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* cards: a deck; the front card turns to show its back, then goes behind */
+.deck { position: relative; display: block; width: min(100%, 520px); aspect-ratio: 968 / 612; margin: 12px auto 56px; padding: 0; border: 0; background: none; cursor: pointer; }
+.card3d { position: absolute; inset: 0; transform-style: preserve-3d; z-index: calc(10 - var(--p)); opacity: calc(1 - var(--p) * .12);
+  transform: perspective(1800px) translate(calc(var(--p) * 18px), calc(var(--p) * 14px)) scale(calc(1 - var(--p) * .035)) rotateY(var(--ry, 0deg));
+  transition: transform .9s cubic-bezier(.2, .7, .2, 1), opacity .9s; }
+.card3d.flip { --ry: 180deg; }
+.card3d img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 3.3% / 5.2%; backface-visibility: hidden; box-shadow: 0 24px 40px -22px rgb(43 23 38 / .55); }
+.card3d .b { transform: rotateY(180deg); }
+.mock-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+/* social: a vertical photo, two posts beside it, the rest taking turns in two slots */
+.social { grid-template-columns: 1.6fr 1fr; grid-template-areas: "tall a" "tall b" "r1 r2"; }
+@media (min-width: 760px) { .social { grid-template-columns: 1.6fr 1fr 1fr; grid-template-areas: "tall a r1" "tall b r2"; } }
+.social .tall { grid-area: tall; margin: 0; border-radius: 8px; overflow: hidden; }
+.social .tall img { height: 100%; object-fit: cover; object-position: 49% 50%; border-radius: 0; }
+.social > img:nth-of-type(1) { grid-area: a; } .social > img:nth-of-type(2) { grid-area: b; }
+.rot { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; }
+.rot:nth-of-type(1) { grid-area: r1; } .rot:nth-of-type(2) { grid-area: r2; --d: -2s; }
+.rot img { position: absolute; inset: 0; height: 100%; object-fit: cover; border-radius: 0; animation: turn 12s infinite; animation-delay: var(--d, 0s); }
+.rot img:nth-child(2) { animation-delay: calc(var(--d, 0s) - 8s); }
+.rot img:nth-child(3) { animation-delay: calc(var(--d, 0s) - 4s); }
+@keyframes turn { 0%, 28% { opacity: 1; } 33%, 95% { opacity: 0; } 100% { opacity: 1; } }
+.mock-grid.banners { grid-template-columns: 1fr; }
+@media (min-width: 760px) { .mock-grid.banners { grid-template-columns: 1fr 1fr; } }
+.mock-grid img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.shot.sheet { background: var(--paper-2); padding: clamp(20px, 4vw, 56px); }
+.shot.sheet img { max-width: 760px; margin-inline: auto; border-radius: 6px; }
+.section { display: grid; gap: 20px; border-top: 1px solid var(--ink); padding-top: 24px; }
+.section .label { color: var(--orange); }
+.section h3 { margin: 0; font: 400 clamp(30px, 3.4vw, 48px)/1.08 var(--display); letter-spacing: -.02em; max-width: 18em; }
+.section .paras { display: grid; gap: 12px; max-width: 62ch; }
+.section .paras p { margin: 0; }
+.items { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.item { background: var(--card); border-radius: 8px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.item .k { font: 600 12px/1.2 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--plum); }
+.item .h { font: 500 19px/1.3 var(--display); }
+.item p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+.outcome { background: var(--plum); color: var(--paper); border-radius: 8px; padding: clamp(24px, 4vw, 48px); display: grid; gap: 10px; }
+.outcome .label { color: var(--lilac); }
+.outcome p { margin: 0; font: 400 clamp(24px, 2.8vw, 38px)/1.25 var(--display); max-width: 30ch; }
+.gallery { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .gallery { grid-template-columns: var(--cols, 1fr 1fr); } .gallery .shot.wide { grid-column: 1 / -1; } }
+/* rive: each animation loads when it scrolls into view and pauses out of it; data-tap loads only on a click */
+.rive-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rive-grid.small { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+@media (min-width: 760px) { .rive-grid.small { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .rive-grid.large { grid-template-columns: 1fr; } }
+.rive-grid .wide { grid-column: 1 / -1; }
+.rive { position: relative; margin: 0; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--card); }
+.rive.wide { aspect-ratio: auto; }
+.rive.wide .box { position: relative; width: min(100%, 560px); aspect-ratio: 1; margin-inline: auto; }
+.rive canvas, .rive img, .rive .tap { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rive img { object-fit: contain; }
+.rive .tap { all: unset; position: absolute; inset: 0; cursor: pointer; display: grid; place-items: end center; padding-bottom: 20px; }
+.rive .tap span { background: var(--plum); color: var(--paper); border-radius: 99px; padding: 10px 18px; font: 600 14px/1 var(--text); }
+.rive .tap:focus-visible span { outline: 2px solid var(--orange); outline-offset: 3px; }
+.next { all: unset; cursor: pointer; display: grid; gap: 6px; border-top: 1px solid var(--ink); padding-top: 20px; }
+.next .h { font: 400 clamp(32px, 4.4vw, 64px)/1 var(--display); letter-spacing: -.02em; }
+.next:hover .h { color: var(--orange); font-style: italic; }
+
+/* ---------- contact ---------- */
+.contact { background: var(--plum); color: var(--paper); }
+.contact .wrap { padding-block: 72px 48px; display: grid; gap: 40px; }
+.contact .label { color: var(--lilac); }
+.contact h2 { margin: 0; font: 400 clamp(48px, 9vw, 140px)/.95 var(--display); letter-spacing: -.035em; }
+.contact h2 em { color: var(--lilac); }
+.links { display: grid; border-top: 1px solid color-mix(in srgb, var(--paper) 30%, transparent); }
+.links a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 18px; text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--paper) 30%, transparent); font: 400 clamp(22px, 2.6vw, 34px)/1.1 var(--display);
+  transition: padding .2s, color .2s;
+}
+.links a span:last-child { font: 500 14px/1 var(--text); color: var(--lilac); overflow-wrap: anywhere; text-align: right; }
+.links a:hover { color: var(--orange); padding-left: 8px; }
+.contact .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--lilac); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .glow, .pill { transform: none !important; }
+  .status::before, .motion-cover .orbit, dialog.case[open] { animation: none; }
+  .rot { aspect-ratio: auto; display: grid; gap: 16px; } .rot img { position: static; animation: none; border-radius: 8px; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Rosario Balladares">
+      <svg class="logo" aria-hidden="true" viewBox="0 0 612.46 427.63"><path fill="#e94f1c" stroke="#e94f1c" stroke-width="3" stroke-miterlimit="10" d="M348.84,426.13c-3.05,0-6.050-.38-8.97-1.15-2.9.76-5.86,1.14-8.85,1.14h-145.49c-4.94,0-9.850-1.050-14.36-3.04-4.5,2-9.37,3.04-14.42,3.04H36.99c-11.03,0-21.6-5.24-28.26-14.03-6.68-8.78-8.89-20.37-5.93-30.99.81-2.87,1.91-7.4,3.4-13.84q1.76-7.63,6.22-26.46l2.93-12.37c4.36-18.44,8.02-36.59,10.87-53.94,3.02-18.29,6.4-39.37,10.06-62.65,3.44-21.85,5.35-41.95,5.66-59.77.29-18.35-.26-35.53-1.64-51.05-.86-9.69-2.89-17.79-5.62-22.53C16.18,77.29,1.5,61.86,1.5,43.07v-6.08C1.5,17.42,17.42,1.5,36.99,1.5h193c14.11,0,27.5,1.55,39.87,4.61,5.3-3,11.32-4.61,17.46-4.61h168.42c50.86,0,89.21,19.13,113.99,56.86,20.44,30.55,25.68,63.49,15.52,97.84-5.15,17.75-13.85,32.63-25.93,44.41q1.58,1.07,3.19,2.18c8.95,6.08,16.51,13.19,22.41,21.08,4.55,6.050,8.89,12.88,12.9,20.28,4.93,9.050,8.46,19.18,10.5,30.09,1.75,9.4,2.64,19.66,2.64,30.51,0,17.39-3.02,33.56-8.97,48.08-6.16,15.01-14.46,27.5-24.66,37.11-9.48,8.97-20.87,16.41-33.83,22.1-11.85,5.14-23.82,8.83-35.64,11-11.3,2.05-23.23,3.09-35.46,3.09H348.84Z"/><path fill="#fff" d="M578.16,280.75c-1.34-7.21-3.62-13.81-6.81-19.68q-4.79-8.84-10.1-15.93c-3.53-4.7-8.24-9.11-14.15-13.13-5.87-4.04-11.36-7.59-16.4-10.6q-7.6-4.54-19.95-9.61t-21.48-8.32-24.02-8.85-24.98-9.61q40.92,14.69,70.72,6.08,34.85-10.11,44.96-44.98,10.61-35.85-11.1-68.19-26.8-40.89-84.38-40.94h-168.42c17.3,7.48,31.38,19.43,42.07,35.76,2.93,4.37,41.29,72.54,72.29,129.45,32.01,58.61,80.08,75.02,85.33,108.15,7.32,46.23-42.36,56.6-85.83,56.6h-18.69c0-29.95-2.44-44.43-7.34-78.6q-7.31-51.29-15.9-88.19-7.630-32.58-14.22-68.12c-.59,5.54-1.73,11.15-3.38,16.78-7.67,26.07-24.78,43.18-50.87,50.85-1.9.56-3.84,1.06-5.8,1.51,8,3.48,14.17,6.37,18.86,8.8,4.59,2.35,10.05,5.54,16.63,9.75,6.7,4.28,11.93,8.33,16.02,12.42,3.88,3.88,7.9,8.52,11.92,13.82,4.43,5.75,7.81,11.93,10.01,18.29,1.97,5.7,3.69,12.23,5.16,19.43,1.44,7.29,2.18,15.24,2.18,23.59,0,17.08-1.59,33.08-4.76,47.49-3.24,14.83-6.5,25.22-9.98,31.75l-2.18,4.12h123.56q15.16,0,29.06-2.51c9.27-1.7,18.5-4.57,27.78-8.59q13.910-6.1,23.75-15.43c6.58-6.2,11.95-14.48,16.16-24.75q6.32-15.4,6.32-34.61C580.2,296.02,579.51,287.99,578.16,280.75ZM405.39,150.4q-19.2-17.39-33.34-38.38-14.13-20.94-23.24-40.65c-6.03-13.15-8.75-22.57-8.06-28.29q25.76,0,48.98,5.56,58.59,14.12,87.4,55.55,21.22,30.81,11.62,53.05-10.12,23.21-47.96,14.65C430,169.21,418.21,162.02,405.39,150.4Z"/><path fill="#fff" d="M342.47,285.57q-2.05-10.1-4.82-18.2c-1.86-5.37-4.71-10.62-8.59-15.67q-5.78-7.57-11.1-12.86t-14.41-11.13c-6.05-3.85-11.35-6.99-15.92-9.33q-6.8-3.56-18.43-8.59c-7.73-3.37-14.33-5.99-19.69-7.85-5.39-1.82-12.73-4.53-21.97-8.07q-13.91-5.31-22.48-8.85,40.91,14.68,71.21,5.57,34.37-10.1,44.46-44.46,10.61-35.86-11.1-68.19-26.79-40.92-84.37-40.95H32.26v6.08q16.69,0,26.54,14.64,9.84,14.68,12.12,40.17,2.27,25.51,1.77,54.81-.51,29.32-6.08,64.66-5.56,35.4-10.1,62.92-4.53,27.52-11.35,56.32-6.81,28.8-9.11,38.63c-1.51,6.57-2.76,11.73-3.79,15.41h119.75q0-44.94-7.33-96.98-7.32-52.05-16.18-90.42-8.82-38.4-15.89-79.84c-4.74-27.62-4.14-33.81-4.14-51.33,1.68,11.44,26.42,55.38,35.7,70.53q13.91,22.73,29.04,48.74,15.15,26.02,25.51,51.53,10.36,25.55,14.92,50.79,4.54,25.25-3.53,50.27-8.09,25-29.31,46.71h145.49l4.54-8.59q4.58-8.56,9.1-29.3,4.54-20.72,4.54-45.450Q344.47,295.69,342.47,285.57ZM159.32,139.57q-25-27.31-40.15-55.84-15.15-28.510-13.64-40.66,25.25,0,48.99,5.56,58.6,14.13,87.4,55.56,21.23,30.81,11.61,53.04-10.1,23.24-47.99,14.67Q184.36,166.85,159.32,139.57Z"/></svg>
+      <span class="label" data-t="tagline"></span>
+    </a>
+    <div class="bar-right">
+      <nav aria-label="Secciones"><a href="#trabajos" data-t="navWork"></a><a href="#contacto" data-t="navContact"></a></nav>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" id="lang-es" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="glow" id="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="status" data-t="status"></span>
+      <h1 id="hero-title"></h1>
+      <p class="sub" data-t="sub"></p>
+      <a class="cta" href="#contacto"><b data-t="cta" style="font-weight:600"></b><span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="work wrap" id="trabajos">
+    <div class="work-head"><h2 data-t="workTitle"></h2><span class="label" id="work-count"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer class="contact" id="contacto">
+  <div class="wrap">
+    <span class="label" data-t="navContact"></span>
+    <h2 id="contact-title"></h2>
+    <div class="links">
+      <a href="mailto:roballadares.dg@gmail.com"><span>Email</span><span>roballadares.dg@gmail.com</span></a>
+      <a href="https://www.linkedin.com/in/rosario-balladares/" target="_blank" rel="noopener"><span>LinkedIn</span><span>in/rosario-balladares</span></a>
+      <a href="https://www.behance.net/roballadares" target="_blank" rel="noopener"><span>Behance</span><span>/roballadares</span></a>
+      <a id="cv-link" href="cv/cv-es.pdf" target="_blank" rel="noopener"><span>CV</span><span data-t="cvNote"></span></a>
+    </div>
+    <div class="foot"><span>Rosario Balladares · <span data-t="tagline"></span></span><span>Branding · Editorial · Motion</span></div>
+  </div>
+</footer>
+
+<dialog class="case" id="case" aria-labelledby="case-title">
+  <div class="case-bar"><div class="wrap">
+    <span class="label" id="case-crumb"></span>
+    <button type="button" class="pill-btn" id="case-close"></button>
+  </div></div>
+  <div class="case-body wrap" id="case-body"></div>
+</dialog>
+
+<script>
+/* Images per project, from the Figma deck (page 5102:2), one piece per file. */
+const N = { '01': 5, '02': 3, '03': 6, '04': 4, '05': 2, '06': 5, '07': 1, '08': 5 };
+const IMGS = Object.fromEntries(Object.entries(N).map(([k, n]) =>
+  [k, Array.from({ length: n }, (_, i) => `img/${k}/${i + 1}.jpg`)]));
+
+const UI = {
+  es: {
+    tagline: "Diseñadora gráfica", navWork: "Trabajos", navContact: "Contacto", cvNote: "PDF en español", cv: "cv/cv-es.pdf",
+    status: "Disponible para proyectos",
+    hero: `<span class="line">¡Hola! Soy <span class="pill name">Rosario Balladares</span></span>
+      <span class="line"><span class="pill dark">Diseñadora gráfica</span> <span class="pill hot">Diseñadora de marca</span></span>
+      <span class="line">Desde <span class="pill out">Argentina</span></span>
+      <span class="line">Convierto ideas en soluciones visuales <em>claras y escalables.</em></span>`,
+    sub: "Diseño sistemas de marca, experiencias digitales y presentaciones que comunican con claridad y propósito.",
+    cta: "Escribime", workTitle: "Trabajos seleccionados", projects: "proyectos",
+    open: "Ver caso", close: "Cerrar ✕", next: "Siguiente proyecto", up: "Subir", down: "Bajar", card: "Dar vuelta la tarjeta", play: "Ver animación · 5 MB",
+    role: "Mi rol", team: "Equipo", audience: "Audiencia", formats: "Formatos", field: "Rubro", outcome: "Resultado",
+    contact: "Hablemos de<br>tu <em>marca</em>."
+  },
+  en: {
+    tagline: "Graphic designer", navWork: "Work", navContact: "Contact", cvNote: "PDF in English", cv: "cv/cv-en.pdf",
+    status: "Available for projects",
+    hero: `<span class="line">Hi! I'm <span class="pill name">Rosario Balladares</span></span>
+      <span class="line"><span class="pill dark">Graphic Designer</span> <span class="pill hot">Brand Designer</span></span>
+      <span class="line">Based in <span class="pill out">Argentina</span></span>
+      <span class="line">Turning ideas into <em>clear, scalable</em> visual solutions.</span>`,
+    sub: "I design brand systems, digital experiences and presentations that communicate with clarity and purpose.",
+    cta: "Get in touch", workTitle: "Selected work", projects: "projects",
+    open: "View case", close: "Close ✕", next: "Next project", up: "Scroll up", down: "Scroll down", card: "Turn the card", play: "Play animation · 5 MB",
+    role: "My role", team: "Team", audience: "Audience", formats: "Formats", field: "Field", outcome: "Outcome",
+    contact: "Let's talk about<br>your <em>brand</em>."
+  }
+};
+
+/* Copy for the first five comes from Rosario's document
+   Portfolio_Casos_Rosario_Balladares_ES_EN.docx. Projects marked draft: true
+   carry a short text written from her deck slides and translated by Claude,
+   waiting for her review. */
+const P = [
+  { id: "bioferia", client: "Bioferia", img: "03",
+    es: { field: "Evento sustentable", short: "Audit visual · Web · Redes",
+      title: "Evolución de identidad visual y diseño digital",
+      overview: ["Bioferia contaba con una identidad reconocible, pero presentaba inconsistencias entre sus distintos elementos y aplicaciones.",
+        "Realizamos un audit visual integral para identificar oportunidades de mejora y evolucionar el sistema hacia un lenguaje más coherente, contemporáneo y flexible."],
+      facts: [["role", "Audit visual · Desarrollo visual · Diseño web · Diseño para redes sociales"], ["team", "Directora de Arte · 2 Diseñadoras Gráficas"]],
+      sections: [
+        { n: "02 — Evolución visual", title: "Refinamiento del lenguaje visual",
+          paras: ["A partir del audit, se refinó la identidad en sus principales componentes. El sistema actualizado incorporó una jerarquía tipográfica más clara, una paleta cromática más enfocada, una iconografía simplificada, un lenguaje de ilustración más flexible y criterios de layout más sólidos.",
+            "El objetivo no fue crear una identidad nueva, sino fortalecer la existente y facilitar su aplicación consistente en distintos formatos y contextos."],
+          items: [["Tipografía", "Un sistema tipográfico más consistente y contemporáneo."], ["Color", "Una paleta más enfocada y con mayor contraste."], ["Iconografía", "Un lenguaje visual simplificado y unificado."], ["Ilustración", "Un recurso gráfico más protagonista y flexible."]] },
+        { n: "03 — Aplicaciones digitales", title: "Del sistema a lo digital",
+          paras: ["Aplicamos el nuevo lenguaje visual en web y redes sociales, desarrollando composiciones flexibles y coherentes para distintos tipos de contenido.",
+            "El sistema permitió adaptar la identidad a diferentes formatos y contextos, manteniendo una presencia visual consistente."],
+          items: [["Web", "Diseño y adaptación de la identidad actualizada al sitio web."], ["Redes sociales", "Desarrollo de piezas y composiciones para distintos contenidos y campañas."]] }] },
+    en: { field: "Sustainable event", short: "Visual audit · Web · Social media",
+      title: "Visual identity evolution & digital design",
+      overview: ["Bioferia had a recognizable visual identity, but presented inconsistencies across its different elements and applications.",
+        "We conducted a comprehensive visual audit to identify opportunities for improvement and evolve the system into a more cohesive, contemporary and flexible visual language."],
+      facts: [["role", "Visual Audit · Visual Development · Web Design · Social Media Design"], ["team", "Art Director · 2 Graphic Designers"]],
+      sections: [
+        { n: "02 — Visual evolution", title: "Refining the visual language",
+          paras: ["Based on the audit, the identity was refined across its main components. The updated system introduced a clearer typographic hierarchy, a more focused color palette, simplified iconography, a more flexible illustration language and stronger layout principles.",
+            "The objective was not to create a new identity, but to strengthen the existing one and make it easier to apply consistently across different formats and contexts."],
+          items: [["Typography", "A more consistent and contemporary typographic system."], ["Color", "A more focused palette with stronger contrast."], ["Iconography", "A simplified and unified visual language."], ["Illustration", "A more prominent and flexible graphic resource."]] },
+        { n: "03 — Digital applications", title: "From the system to digital",
+          paras: ["We applied the updated visual language across web and social media, developing flexible and cohesive compositions for different types of content.",
+            "The system allowed the identity to adapt to different formats and contexts while maintaining a consistent visual presence."],
+          items: [["Web", "Design and adaptation of the updated identity across the website."], ["Social media", "Development of visual pieces and compositions for different types of content and campaigns."]] }] } },
+
+  { id: "aac", client: "AAC", img: "01", sectionShots: false, galleryOrder: [3, 4, 5], mockups: { 1: ["landing", "cards"] },
+    es: { field: "Donaciones", short: "Audit visual · Layouts · Iconografía",
+      title: "Identidad visual y sistema modular",
+      overview: ["AAC necesitaba modernizar su identidad visual y generar mayor consistencia entre sus comunicaciones impresas, digitales y editoriales.",
+        "Como parte del equipo de diseño, participé en el desarrollo de un sistema visual más cohesivo y adaptable, comenzando por un audit de la identidad existente y explorando nuevas soluciones para layouts e iconografía."],
+      facts: [["role", "Audit visual · Exploración visual · Diseño de layouts · Iconografía"], ["team", "2 diseñadoras gráficas"]],
+      sections: [
+        { n: "02 — Construcción del sistema", title: "Construcción del sistema",
+          paras: ["El audit y la exploración visual dieron lugar a un sistema más estructurado, con layouts más claros, elementos reutilizables y un lenguaje iconográfico consistente."],
+          items: [["Layout", "De composiciones fragmentadas a una estructura más modular.", "Desarrollamos jerarquías más claras y composiciones flexibles capaces de adaptarse a distintos formatos."],
+            ["Iconografía", "Un lenguaje visual más claro y cohesivo.", "Exploré un nuevo sistema de iconos basado en formas simples, proporciones consistentes y un lenguaje reconocible."],
+            ["Exploración visual", "Exploración de color, composición y recursos gráficos.", "Desarrollamos distintas aproximaciones visuales para equilibrar el carácter institucional de la marca con una presencia más contemporánea y digital."]] }],
+      outcome: "Un sistema visual más cohesivo y adaptable a múltiples puntos de contacto." },
+    en: { field: "Charitable giving", short: "Visual audit · Layouts · Iconography",
+      title: "Visual identity & modular design system",
+      overview: ["AAC needed to modernize its visual identity and create greater consistency across print, digital and editorial communication.",
+        "As part of the design team, I contributed to the development of a more cohesive and adaptable visual system, starting with an audit of the existing identity and exploring new approaches to layout and iconography."],
+      facts: [["role", "Visual Audit · Visual Exploration · Layout Design · Iconography"], ["team", "2 Graphic Designers"]],
+      sections: [
+        { n: "02 — Building the system", title: "Building the system",
+          paras: ["The audit and visual exploration led to a more structured system, with clearer layouts, reusable elements and a consistent iconographic language."],
+          items: [["Layout", "From fragmented compositions to a more modular structure.", "We developed clearer hierarchies and flexible compositions that could adapt across different formats."],
+            ["Iconography", "A clearer and more cohesive visual language.", "I explored a new iconographic system based on simple forms, consistent proportions and a recognizable visual language."],
+            ["Visual exploration", "Exploring color, composition and graphic resources.", "We explored different visual approaches to balance the brand's institutional character with a more contemporary and digital presence."]] }],
+      outcome: "A more cohesive and adaptable visual system across multiple touchpoints." } },
+
+  { id: "addevent", client: "AddEvent", img: "05", sectionShots: false, mockups: { 1: "email", 2: "rest" }, galleryOrder: [],
+    es: { field: "Software", short: "Dirección de arte · Audit visual · Diseño digital", title: "Actualización de marca y dirección de arte",
+      overview: ["AddEvent presentaba inconsistencias en distintos elementos de su identidad visual, desde la paleta cromática y la iconografía hasta sus recursos gráficos.",
+        "A partir de un audit visual, desarrollé una propuesta para unificar los criterios de diseño y construir un lenguaje de marca más cohesivo, reconocible y consistente."],
+      facts: [["role", "Dirección de Arte · Audit visual · Desarrollo visual · Diseño digital · Motion Graphics · Email Marketing"], ["team", "Diseño Gráfico · Ilustración · Motion"]],
+      sections: [
+        { n: "02 — Desarrollo visual", title: "Construcción de un lenguaje visual consistente",
+          paras: ["A partir del audit, desarrollé una propuesta visual para fortalecer la identidad y mejorar la consistencia entre sus distintos elementos. Se trabajó sobre los colores, la iconografía y los recursos gráficos, estableciendo criterios que permitieran construir una presencia de marca más reconocible."],
+          items: [["Color", "Una paleta cromática definida para reforzar el reconocimiento y la consistencia de la marca."], ["Iconografía", "Un lenguaje de iconos más coherente y alineado con la identidad visual."], ["Assets gráficos", "Desarrollo de recursos visuales para ampliar las posibilidades de aplicación de la marca."], ["Ilustración", "Dirección de arte y feedback visual para integrar las ilustraciones al sistema de identidad."]] },
+        { n: "03 — Aplicaciones digitales", title: "Del lenguaje visual a sus aplicaciones",
+          paras: ["La propuesta visual se trasladó a distintos canales de comunicación, desarrollando piezas y recursos gráficos para redes sociales, email marketing y contenidos audiovisuales.",
+            "El sistema permitió mantener una presencia de marca consistente y adaptar los recursos visuales a diferentes formatos y necesidades de comunicación."],
+          items: [["Redes sociales", "Diseño de piezas gráficas para Instagram y LinkedIn, adaptadas a distintos contenidos y formatos."], ["Email marketing", "Diseño de comunicaciones por email, aplicando los recursos y criterios visuales de la marca."], ["Motion graphics", "Desarrollo conceptual, storyboards y assets gráficos para piezas animadas."]] }] },
+    en: { field: "Software", short: "Art direction · Visual audit · Digital design", title: "Brand update and art direction",
+      overview: ["AddEvent showed inconsistencies across different elements of its visual identity, from its color palette and iconography to its graphic assets.",
+        "Based on a visual audit, I developed a proposal to unify the design criteria and build a more cohesive, recognizable and consistent brand language."],
+      facts: [["role", "Art Direction · Visual Audit · Visual Development · Digital Design · Motion Graphics · Email Marketing"], ["team", "Graphic Design · Illustration · Motion"]],
+      sections: [
+        { n: "02 — Visual development", title: "Building a consistent visual language",
+          paras: ["Based on the audit, I developed a visual proposal to strengthen the identity and improve consistency across its different elements. The work covered color, iconography and graphic assets, setting criteria to build a more recognizable brand presence."],
+          items: [["Color", "A defined color palette to reinforce brand recognition and consistency."], ["Iconography", "A more coherent icon language, aligned with the visual identity."], ["Graphic assets", "Visual resources developed to widen the ways the brand can be applied."], ["Illustration", "Art direction and visual feedback to bring the illustrations into the identity system."]] },
+        { n: "03 — Digital applications", title: "From visual language to applications",
+          paras: ["The visual proposal was carried into different communication channels, with pieces and graphic assets for social media, email marketing and video content.",
+            "The system kept the brand presence consistent and let the visual resources adapt to different formats and communication needs."],
+          items: [["Social media", "Graphic pieces for Instagram and LinkedIn, adapted to different content and formats."], ["Email marketing", "Email communications that apply the brand's visual resources and criteria."], ["Motion graphics", "Concept development, storyboards and graphic assets for animated pieces."]] }] } },
+
+  { id: "oneaxiom", client: "OneAxiom", img: "04", hero: "logo", galleryCols: "694fr 1461fr",
+    es: { field: "Ciberseguridad", short: "Logo · Identidad visual",
+      title: "Identidad de marca",
+      overview: ["OneAxiom es una startup de ciberseguridad enfocada en el monitoreo, la detección y la respuesta frente a amenazas críticas.",
+        "El proyecto partió desde cero y requirió desarrollar una identidad visual concisa que acompañara el lanzamiento digital de la empresa."],
+      facts: [["role", "Diseño de logo · Identidad visual · Aplicaciones gráficas"], ["team", "Dirección de Arte · Diseño Gráfico"]],
+      sections: [{ n: "02 — Concepto", title: "La O y la A, una sola forma",
+        paras: ["El logotipo fue diseñado integrando las letras “O” y “A”, creando una conexión visual que representa protección y unidad dentro de un sistema.",
+          "La identidad se extendió mediante una paleta cromática de carácter tecnológico, recursos gráficos y un sistema de iconos seleccionado para alinearse con el lenguaje visual de la marca."] }],
+      outcome: "Una identidad clara y profesional, preparada para su implementación digital." },
+    en: { field: "Cybersecurity", short: "Logo · Visual identity",
+      title: "Brand identity",
+      overview: ["OneAxiom is a cybersecurity startup focused on monitoring, detection and response to critical threats.",
+        "The project started from scratch and required a concise visual identity that could support the company's digital launch."],
+      facts: [["role", "Logo Design · Visual Identity · Graphic Applications"], ["team", "Art Direction · Graphic Design"]],
+      sections: [{ n: "02 — Concept", title: "The O and the A, one shape",
+        paras: ["The logotype was designed by integrating the “O” and “A”, creating a visual connection that represents protection and unity within a system.",
+          "The identity was extended through a technology-oriented color palette, graphic elements and an icon set selected to align with the brand's visual language."] }],
+      outcome: "A clear, professional identity ready for digital implementation." } },
+
+  { id: "aac-starter", client: "AAC Starter", img: "02", sectionShots: false, mockups: { 1: "landing" }, galleryOrder: [2],
+    es: { field: "Donaciones · jóvenes", short: "Extensión de marca · Identidad",
+      title: "Extensión de marca para una audiencia joven",
+      overview: ["Luego del rebranding de AAC, surgió la necesidad de crear una extensión dirigida a una audiencia de 16 a 24 años, más cercana y dinámica, manteniendo su vínculo con la marca principal.",
+        "Desarrollé una dirección visual que conservaba elementos clave de la identidad de AAC, incorporando un lenguaje más contemporáneo, dinámico y pensado para entornos digitales."],
+      facts: [["role", "Estrategia de marca · Identidad visual · Logo · Tipografía · Layout · Diseño digital"], ["audience", "16–24 años"]],
+      sections: [{ n: "02 — Evolución de la marca", title: "Evolución de la marca",
+        paras: ["El sistema mantiene la conexión estructural con AAC, incorporando cambios específicos para construir una personalidad diferenciada."],
+        items: [["Logo", "Una interpretación más liviana y contemporánea del logo original."], ["Color", "Gradientes más vibrantes y contrastes más marcados aportan energía y diferenciación."], ["Tipografía", "Una dirección tipográfica más cercana acompaña el perfil de la nueva audiencia."], ["Layout", "Jerarquías más claras y composiciones más dinámicas adaptan la identidad a entornos digitales."]] }],
+      outcome: "Una extensión de marca diferenciada que mantiene su vínculo con AAC y construye un lenguaje visual más atractivo para una audiencia joven." },
+    en: { field: "Charitable giving · youth", short: "Brand extension · Identity",
+      title: "Brand extension for a younger audience",
+      overview: ["Following the AAC rebrand, the organization needed a younger, more approachable extension aimed at a 16–24 audience, while maintaining a clear connection with the parent brand.",
+        "I developed a visual direction that preserved key elements of the AAC identity while introducing a more dynamic, contemporary and digital-first language."],
+      facts: [["role", "Brand Strategy · Visual Identity · Logo · Typography · Layout · Digital Design"], ["audience", "16–24 years old"]],
+      sections: [{ n: "02 — Evolving the brand", title: "Evolving the brand",
+        paras: ["The system maintains the structural connection with AAC while introducing targeted changes to create a distinct personality."],
+        items: [["Logo", "A lighter and more contemporary treatment of the original mark."], ["Color", "More vibrant gradients and stronger contrasts introduce energy and differentiation."], ["Typography", "A more approachable typographic direction supports the younger audience."], ["Layout", "Clearer hierarchies and more dynamic compositions adapt the identity to digital environments."]] }],
+      outcome: "A distinct brand extension that remains connected to AAC while creating a more engaging visual language for younger audiences." } },
+
+  { id: "censo-2022", client: "Censo 2022", img: "08", sectionShots: false,
+    es: { field: "Gobierno nacional", short: "Adaptación digital · Motion",
+      title: "Adaptación de campaña digital",
+      overview: ["La identidad visual y la dirección creativa de la campaña se encontraban previamente definidas. Mi participación se centró en adaptar el sistema visual a distintas audiencias, formatos y plataformas digitales.",
+        "Desarrollé piezas gráficas estáticas y animadas para redes sociales y Google Ads, ajustando las jerarquías de información, los mensajes y las composiciones en función de los requerimientos de cada formato y público objetivo."],
+      facts: [["role", "Adaptación digital · Redes sociales · Google Ads · Motion"], ["formats", "Piezas estáticas · GIFs · Adaptaciones multiformato"]],
+      sections: [{ n: "02 — Adaptar un sistema a distintas audiencias", title: "Adaptar un sistema a distintas audiencias",
+        paras: ["El desafío fue mantener la consistencia visual de la campaña mientras adaptábamos su comunicación a diferentes audiencias y formatos técnicos."],
+        items: [["Redes sociales", "Piezas estáticas y animadas adaptadas a distintos formatos de contenido y necesidades de comunicación."], ["Google Ads", "Múltiples formatos y tamaños desarrollados dentro del sistema visual existente."], ["Motion", "GIFs y piezas animadas para incorporar movimiento en espacios digitales."]] }],
+      outcome: "Un conjunto flexible de piezas digitales que mantuvo la consistencia visual de la campaña en diferentes audiencias y plataformas." },
+    en: { field: "National government", short: "Digital adaptation · Motion",
+      title: "Digital campaign adaptation",
+      overview: ["The visual identity and creative direction were established beforehand. My role was to adapt the campaign across different audiences, formats and digital placements.",
+        "I translated the existing system into static and animated assets for social media and Google Ads, adjusting hierarchy, messaging and composition according to each format and audience."],
+      facts: [["role", "Digital Adaptation · Social Media · Google Ads · Motion"], ["formats", "Static Assets · GIFs · Multi-format Adaptations"]],
+      sections: [{ n: "02 — Adapting one system to different audiences", title: "Adapting one system to different audiences",
+        paras: ["The challenge was to maintain the campaign's visual consistency while adapting its communication to different audiences and technical formats."],
+        items: [["Social media", "Static and animated pieces adapted to different content formats and audience needs."], ["Google Ads", "Multiple formats and sizes developed within the existing visual system."], ["Motion", "GIFs and animated assets created to add movement to digital placements."]] }],
+      outcome: "A flexible set of digital assets that maintained the campaign's visual consistency across different audiences and platforms." } },
+
+  { id: "strive-training", client: "Strive Training", img: "06", sectionShots: { 2: 4 }, galleryOrder: [2, 5, 3],
+    es: { field: "Educación", short: "Desarrollo visual · Paleta cromática · Diseño digital", title: "Evolución de identidad visual y sistema gráfico",
+      overview: ["StriveTraining es una plataforma educativa orientada a la formación profesional y la empleabilidad. La marca necesitaba actualizar su lenguaje visual para mejorar la claridad de su comunicación y organizar de manera más efectiva su oferta de cursos.",
+        "Como parte del equipo de diseño, participé en el desarrollo del nuevo sistema visual, trabajando sobre la paleta cromática, las jerarquías tipográficas y los recursos gráficos para construir una identidad más consistente y adaptable a distintos entornos digitales."],
+      facts: [["role", "Desarrollo visual · Paleta cromática · Sistema tipográfico · Recursos gráficos · Diseño digital"]],
+      sections: [
+        { n: "02 — Desarrollo visual", title: "Construcción de un sistema visual flexible",
+          paras: ["El trabajo se centró en desarrollar recursos que aportaran mayor consistencia y claridad a la identidad. Se definió una nueva paleta cromática, con colores específicos para diferenciar las categorías de cursos, y se trabajó en jerarquías tipográficas, tramas y assets gráficos que ampliaran las posibilidades de aplicación del sistema."],
+          items: [["Color", "Una paleta principal más vibrante y contrastada, complementada por colores secundarios para diferenciar las categorías de cursos."], ["Tipografía", "Jerarquías y niveles de lectura más claros para mejorar la organización de la información."], ["Tramas", "Recursos gráficos que aportan dinamismo y personalidad al lenguaje visual."], ["Assets gráficos", "Elementos visuales complementarios para ampliar y dar consistencia a las aplicaciones de marca."]] },
+        { n: "03 — Aplicaciones digitales", title: "Del sistema visual a la oferta educativa",
+          paras: ["Los recursos desarrollados se aplicaron a distintos espacios de comunicación de StriveTraining, con especial atención a la presentación de los cursos y la organización de la información. El sistema permitió diferenciar categorías y mantener una comunicación visual más clara y consistente."],
+          items: [["Cursos", "Aplicación de la paleta cromática y los recursos gráficos para organizar y diferenciar las categorías de formación."], ["Web", "Adaptación de los elementos visuales y tipográficos a los distintos espacios de la plataforma."], ["Comunicación digital", "Aplicación de los recursos gráficos a piezas y contenidos digitales de la marca."]] }] },
+    en: { field: "Education", short: "Visual development · Color palette · Digital design", title: "Visual identity evolution & graphic system",
+      overview: ["StriveTraining is an education platform focused on professional training and employability. The brand needed to update its visual language to communicate more clearly and organize its course offering more effectively.",
+        "As part of the design team, I took part in developing the new visual system, working on the color palette, typographic hierarchies and graphic resources to build an identity that is more consistent and adaptable to different digital environments."],
+      facts: [["role", "Visual Development · Color Palette · Typographic System · Graphic Resources · Digital Design"]],
+      sections: [
+        { n: "02 — Visual development", title: "Building a flexible visual system",
+          paras: ["The work focused on developing resources that brought more consistency and clarity to the identity. A new color palette was defined, with specific colors to tell course categories apart, alongside typographic hierarchies, patterns and graphic assets that widened the ways the system could be applied."],
+          items: [["Color", "A more vibrant, higher-contrast main palette, complemented by secondary colors that set course categories apart."], ["Typography", "Clearer hierarchies and reading levels to better organize information."], ["Patterns", "Graphic resources that bring energy and personality to the visual language."], ["Graphic assets", "Complementary visual elements that extend the brand's applications and keep them consistent."]] },
+        { n: "03 — Digital applications", title: "From the visual system to the course offering",
+          paras: ["The resources were applied across StriveTraining's communication spaces, with particular attention to how courses are presented and information is organized. The system made it possible to tell categories apart and keep visual communication clearer and more consistent."],
+          items: [["Courses", "The color palette and graphic resources applied to organize and differentiate training categories."], ["Web", "Visual and typographic elements adapted to the different areas of the platform."], ["Digital communication", "Graphic resources applied to the brand's digital pieces and content."]] }] } },
+
+  { id: "sommos", client: "Sommos", img: "07",
+    es: { field: "Fitness", short: "Campaña digital · Paid Media · Email Marketing", title: "Campaña digital para dos audiencias",
+      overview: ["Sommos es una plataforma que conecta instructores de fitness con personas que buscan entrenadores. El desafío consistía en desarrollar una campaña digital capaz de comunicar dos propuestas de valor diferentes: atraer nuevos usuarios y captar profesionales interesados en crecer dentro de la plataforma.",
+        "La campaña se planteó a partir de líneas de comunicación diferenciadas, manteniendo una identidad visual consistente y adaptando los mensajes a las necesidades de cada audiencia."],
+      facts: [["role", "Diseño de campañas · Dirección visual · Paid Media · Social Media · Email Marketing · Diseño audiovisual"]],
+      sections: [
+        { n: "02 — Desarrollo creativo", title: "Una comunicación adaptada a cada audiencia",
+          paras: ["Se desarrollaron distintas líneas creativas para comunicar las propuestas de valor de Sommos, ajustando los mensajes, recursos visuales y llamados a la acción según cada público. El sistema mantuvo criterios consistentes de color, tipografía y composición, permitiendo diferenciar las comunicaciones sin perder unidad visual."],
+          items: [["Usuarios", "Una línea de comunicación orientada a destacar los beneficios de encontrar y conectar con instructores de fitness."], ["Instructores", "Una propuesta enfocada en las oportunidades de crecimiento y visibilidad profesional dentro de la plataforma."], ["Sistema visual", "Criterios de color, tipografía y composición para mantener la coherencia entre las distintas líneas de campaña."]] },
+        { n: "03 — Aplicaciones digitales", title: "De la estrategia a los distintos canales",
+          paras: ["La campaña se implementó en múltiples espacios digitales, desarrollando piezas y contenidos adaptados a los formatos y objetivos de cada canal. Las diferentes aplicaciones permitieron mantener una comunicación consistente y acompañar el recorrido de cada audiencia."],
+          items: [["Paid Media", "Desarrollo de piezas publicitarias con mensajes y llamados a la acción diferenciados según cada público."], ["Redes sociales", "Diseño de contenidos para comunicar las propuestas de valor de la plataforma en distintos formatos."], ["Email Marketing", "Diseño de secuencias de email alineadas a las distintas etapas del funnel de conversión."], ["Video", "Desarrollo de piezas audiovisuales promocionales para reforzar los mensajes de campaña y ampliar su alcance digital."]] }] },
+    en: { field: "Fitness", short: "Digital campaign · Paid Media · Email Marketing", title: "A digital campaign for two audiences",
+      overview: ["Sommos is a platform that connects fitness instructors with people looking for trainers. The challenge was to build a digital campaign able to communicate two different value propositions: attracting new users and bringing in professionals who want to grow on the platform.",
+        "The campaign was built on separate lines of communication, keeping a consistent visual identity while adapting the messages to the needs of each audience."],
+      facts: [["role", "Campaign Design · Visual Direction · Paid Media · Social Media · Email Marketing · Video Design"]],
+      sections: [
+        { n: "02 — Creative development", title: "Communication tailored to each audience",
+          paras: ["Several creative lines were developed to communicate Sommos' value propositions, adjusting messages, visual resources and calls to action for each audience. The system kept consistent criteria for color, typography and composition, so the communications could be told apart without losing visual unity."],
+          items: [["Users", "A line of communication that highlights the benefits of finding and connecting with fitness instructors."], ["Instructors", "A proposition focused on growth opportunities and professional visibility on the platform."], ["Visual system", "Color, typography and composition criteria that keep the campaign lines consistent with each other."]] },
+        { n: "03 — Digital applications", title: "From strategy to every channel",
+          paras: ["The campaign ran across multiple digital spaces, with pieces and content adapted to the formats and goals of each channel. These applications kept communication consistent and supported each audience's journey."],
+          items: [["Paid Media", "Ad pieces with messages and calls to action tailored to each audience."], ["Social media", "Content that communicates the platform's value propositions in different formats."], ["Email Marketing", "Email sequences aligned with the different stages of the conversion funnel."], ["Video", "Promotional video pieces that reinforce the campaign messages and extend their digital reach."]] }] } },
+
+  { id: "rive", client: "Rive", poster: "rive/cover.jpg", mockups: { 1: "timon", 2: "dg" },
+    es: { field: "Ilustración animada", short: "Rive · Interacción",
+      title: "Ilustraciones que se mueven",
+      overview: ["Animaciones interactivas hechas en Rive: un personaje con cinco poses y las ilustraciones animadas de un sitio web."],
+      facts: [["role", "Ilustración · Animación · Rive"]],
+      sections: [{ n: "02 — Timón", title: "Un personaje, cinco poses",
+        paras: ["Timón saluda, piensa, señala, mira por el telescopio y festeja."] },
+        { n: "03 — Dr Genius", title: "Ilustraciones para la web",
+          paras: ["Ilustraciones animadas para el sitio de Dr Genius. Algunas reaccionan al pasar el mouse."] }] },
+    en: { field: "Animated illustration", short: "Rive · Interaction",
+      title: "Illustrations that move",
+      overview: ["Interactive animations made in Rive: a character in five poses and the animated illustrations of a website."],
+      facts: [["role", "Illustration · Animation · Rive"]],
+      sections: [{ n: "02 — Timón", title: "One character, five poses",
+        paras: ["Timón waves, thinks, points, looks through a telescope and celebrates."] },
+        { n: "03 — Dr Genius", title: "Illustrations for the web",
+          paras: ["Animated illustrations for the Dr Genius website. Some react when you hover over them."] }] } },
+
+  { id: "motion", client: "Motion graphic", motion: true, draft: true, video: "video/reel.mp4", poster: "video/reel.jpg",
+    es: { field: "Animación", short: "Motion design", title: "Marcas en movimiento",
+      overview: ["Una mirada a distintos proyectos, ideas y exploraciones visuales. Desde identidades y piezas digitales hasta campañas y motion, una selección de trabajos que refleja diferentes enfoques, lenguajes y formas de resolver visualmente cada desafío."], facts: [["role", "Motion design"]] },
+    en: { field: "Animation", short: "Motion design", title: "Brands in motion",
+      overview: ["A look at different projects, ideas and visual explorations. From identities and digital pieces to campaigns and motion, a selection of work that reflects different approaches, languages and ways of solving each challenge visually."], facts: [["role", "Motion design"]] } }
+];
+
+const pad = n => String(n).padStart(2, "0");
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let lang = "es";
+try { lang = localStorage.getItem("rb-lang") || (navigator.language || "es").slice(0, 2); } catch (e) {}
+if (!UI[lang]) lang = "es";
+
+const grid = document.getElementById("grid");
+const dlg = document.getElementById("case");
+const body = document.getElementById("case-body");
+const imgsOf = p => (p.img && IMGS[p.img]) || [];
+let current = -1;
+
+function coverHTML(p) {
+  const list = p.poster ? [p.poster] : imgsOf(p);
+  if (!list.length) {
+    return `<div class="cover motion-cover"><span class="orbit" aria-hidden="true"></span><span class="word">${p.motion ? "Motion" : esc(p.client)}</span></div>`;
+  }
+  return `<div class="cover"><img src="${list[0]}" alt="" loading="lazy"><span class="open">${UI[lang].open} ↗</span></div>`;
+}
+
+function renderGrid() {
+  grid.innerHTML = "";
+  P.forEach((p, i) => {
+    const t = p[lang];
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "card"; b.id = "card-" + p.id;
+    b.setAttribute("aria-label", `${UI[lang].open}: ${p.client}`);
+    b.innerHTML = coverHTML(p) +
+      `<div class="card-meta"><span class="num">${pad(i + 1)}</span><h3>${esc(p.client)}</h3><p>${esc(t.field)} · ${esc(t.short)}</p></div>`;
+    b.addEventListener("click", () => { location.hash = p.id; });
+    grid.appendChild(b);
+  });
+  document.getElementById("work-count").textContent = `${pad(P.length)} ${UI[lang].projects}`;
+}
+
+// part "landing": the landing alone in a browser; "email": the email in a mail window; "rest": the landing in a browser, then social, banners, infographic.
+function mockupsHTML(p, part) {
+  const d = `img/${p.img}/`, alt = esc(p.client);
+  const img = n => `<img src="${d}${n}.jpg" alt="${alt}" loading="lazy">`;
+  const chrome = '<div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b></b></div>';
+  const screen = (frame, n) => `<div class="browser${frame === "mail" ? " mail" : ""}">${chrome}${frame === "mail" ? '<div class="head" aria-hidden="true"><i></i><span><b></b><b></b></span></div>' : ""}<span class="screen" tabindex="0">${img(n)}</span><div class="arrows"><button type="button" data-dir="-1" aria-label="${UI[lang].up}" disabled>↑</button><button type="button" data-dir="1" aria-label="${UI[lang].down}">↓</button></div></div>`;
+  if (part === "logo") return `<div class="mock-stage"><svg class="construct" viewBox="-20 -10 904 226" role="img" aria-label="${alt}">
+    <defs>
+      <linearGradient id="oa-g0" x1="84.6" y1="193.9" x2="206.7" y2="29.1" gradientUnits="userSpaceOnUse"><stop stop-color="#004750"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="oa-g1" x1="0.2" y1="51.7" x2="89.8" y2="206.7" gradientUnits="userSpaceOnUse"><stop stop-color="#004750"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="oa-g2" x1="173.4" y1="39" x2="14.6" y2="31.2" gradientUnits="userSpaceOnUse"><stop stop-color="#004750"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g transform="translate(0 31)"><path class="sh" fill="#5F6B74" d="M141.564 0C89.6355 33.4524 27.0848 13.9385 2.30051 0C-11.8619 83.1532 42.8208 131.022 71.9324 144.562C151.242 106.331 151.399 32.2577 141.564 0Z"/></g>
+    <g class="op" fill="#5F6B74"><rect x="240" y="101.5" width="25" height="3" rx="1.5"/><rect x="251" y="90.5" width="3" height="25" rx="1.5"/><rect x="541" y="97" width="24" height="3" rx="1.5"/><rect x="541" y="107.4" width="24" height="3" rx="1.5"/></g>
+    <circle class="ci" cx="403.1" cy="103.9" r="38.9" fill="none" stroke="#5F6B74" stroke-width="11.9"/>
+    <g class="isog"><g transform="translate(659 0)">
+      <path class="ip ip1" fill="url(#oa-g2)" d="M28.7671 29.937C47.402 11.4275 73.0772 0 101.406 0C129.734 0 155.409 11.4275 174.044 29.937C174.044 29.937 157.561 70.9464 101.406 70.9464C45.2502 70.9464 28.7671 29.937 28.7671 29.937Z"/>
+      <path class="ip ip2" fill="url(#oa-g0)" d="M174.045 29.9375C192.868 48.6142 204.504 74.4983 204.504 103.119C204.504 160.068 158.334 206.217 101.406 206.217C70.4663 206.217 42.7019 192.575 23.7954 170.995C23.7954 170.995 62.1307 182.965 101.406 166.67C179.664 134.205 153.467 54.8815 153.467 54.8815C153.467 54.8815 158.481 51.4763 164.936 44.0181C171.391 36.56 174.024 29.9375 174.024 29.9375H174.045Z"/>
+      <path class="ip ip3" fill="url(#oa-g1)" d="M28.7671 29.9375C30.6055 34.0113 33.3632 38.858 38.3144 44.624C42.4926 49.4916 45.6472 51.8941 49.1778 54.8398C49.1778 54.8398 44.2475 73.0568 45.5427 93.0497C47.6945 126.288 71.9491 153.55 101.364 166.649C101.364 166.649 82.1858 175.612 56.8239 175.612C43.5581 175.612 33.0289 173.898 23.7532 170.974C23.7532 170.974 0 145.006 0 108.655C0.0417823 57.9316 28.7671 29.9375 28.7671 29.9375Z"/>
+      <path class="io" pathLength="1" fill="none" stroke="#004750" stroke-width="4.2" d="M48.6 54.3C48.6 54.3 44.2 73 45.5 93.1C47.7 126.5 72.1 153.9 101.7 167.1C180.4 134.5 153.2 55.3 153.2 55.3C141.8 63.7 125.2 70.9 101.7 70.9C78.1 70.9 60 63.1 48.6 54.3Z"/>
+    </g></g>
+    <g transform="translate(43 45)"><g class="wm" fill="#004750"><path d="M666.159 113.56V34.498H670.096V66.2165H668.285C668.285 59.847 669.29 54.1227 671.299 49.0669C673.413 44.0112 676.544 40.0112 680.668 37.0787C684.803 34.0405 690.037 32.5273 696.391 32.5273H696.695C702.933 32.5273 708.073 33.9936 712.103 36.9262C716.239 39.7531 719.264 43.7062 721.168 48.7619C723.189 53.8177 724.194 59.6358 724.194 66.2165H721.776C721.776 59.847 722.78 54.1227 724.801 49.0669C726.81 44.0112 729.883 40.0112 734.018 37.0787C738.247 34.0405 743.539 32.5273 749.882 32.5273H750.186C756.435 32.5273 761.622 33.9936 765.757 36.9262C769.881 39.7531 772.953 43.7062 774.974 48.7619C776.983 53.8177 778 59.6358 778 66.2165V113.56H773.163V64.9966C773.163 56.9027 771.189 50.2282 767.264 44.9614C763.433 39.6945 757.592 37.0669 749.73 37.0669C741.868 37.0669 735.583 39.7531 731.144 45.1139C726.717 50.4746 724.498 57.3015 724.498 65.6065V113.56H719.661V64.9966C719.661 56.9027 717.699 50.2282 713.774 44.9614C709.942 39.6945 704.101 37.0669 696.24 37.0669C688.378 37.0669 682.081 39.7531 677.654 45.1139C673.215 50.4746 670.995 57.3015 670.995 65.6065V113.56H666.159Z"/><path d="M598.861 116C592.413 116 586.666 114.839 581.631 112.504C576.689 110.076 572.507 106.885 569.085 102.944C565.767 99.0027 563.197 94.5922 561.375 89.7359C559.669 84.774 558.816 79.7183 558.816 74.557V73.642C558.816 68.3752 559.716 63.2725 561.527 58.3106C563.349 53.3488 565.966 48.9499 569.388 45.1142C572.811 41.1728 576.993 38.0291 581.934 35.7065C586.864 33.384 592.506 32.2109 598.861 32.2109C605.216 32.2109 610.847 33.3722 615.788 35.7065C620.718 38.0291 624.9 41.1728 628.322 45.1142C631.757 48.9617 634.374 53.3605 636.184 58.3106C637.995 63.2725 638.906 68.3752 638.906 73.642V74.557C638.906 79.7183 637.995 84.774 636.184 89.7359C634.479 94.5922 631.909 98.991 628.474 102.944C625.157 106.885 620.975 110.076 615.94 112.504C610.999 114.827 605.31 116 598.861 116ZM598.861 111.448C606.513 111.448 612.914 109.677 618.054 106.135C623.288 102.592 627.271 97.9939 629.993 92.3282C632.715 86.6625 634.07 80.5863 634.07 74.123C634.07 67.6596 632.656 61.2784 629.841 55.6127C627.119 49.947 623.136 45.3957 617.902 41.9587C612.657 38.5218 606.314 36.7974 598.861 36.7974C591.408 36.7974 585.159 38.5218 579.82 41.9587C574.575 45.3957 570.545 49.947 567.73 55.6127C565.008 61.2784 563.653 67.4485 563.653 74.123C563.653 80.7974 565.008 86.6625 567.73 92.3282C570.451 97.9939 574.423 102.592 579.668 106.135C584.902 109.677 591.303 111.448 598.861 111.448Z"/><path d="M526.435 113.572V34.6509H531.271V113.56H526.435V113.572ZM512.826 39.2022V34.6509H531.271V39.2022H512.826ZM525.524 16.1406C523.912 16.1406 522.65 15.6832 521.751 14.7682C520.839 13.8533 520.384 12.645 520.384 11.1318C520.384 9.71249 520.839 8.5512 521.751 7.63624C522.65 6.62745 523.958 6.12305 525.676 6.12305C527.288 6.12305 528.491 6.62745 529.297 7.63624C530.208 8.5512 530.664 9.71249 530.664 11.1318C530.664 12.645 530.208 13.865 529.297 14.7682C528.491 15.6832 527.241 16.1406 525.524 16.1406Z"/><path d="M431.147 113.572L462.279 71.8361L463.342 75.0267L433.717 34.6631H439.009L463.646 68.3522H465.457L489.03 34.6631H494.17L466.823 73.361L465.608 70.1704L498.703 113.572H493.411L465.457 76.8449H463.646L436.287 113.572H431.147Z"/><path d="M318.957 113.572L361.419 2.78027H373.206L417.188 113.56H412.2L369.129 5.05593L373.054 7.33159H361.268L365.193 5.05593L323.781 113.56H318.945L318.957 113.572ZM336.783 74.1117L338.442 69.5603H396.78L398.591 74.1117H336.783Z"/><path d="M267.943 116C261.39 116 255.701 114.839 250.865 112.504C246.028 110.182 242.045 107.038 238.926 103.097C235.807 99.0496 233.435 94.5452 231.823 89.5951C230.316 84.5394 229.557 79.3781 229.557 74.1112V73.1963C229.557 68.035 230.316 63.0262 231.823 58.1699C233.435 53.3136 235.807 48.9148 238.926 44.9617C242.15 41.0203 246.075 37.9353 250.713 35.7065C255.444 33.384 260.887 32.2109 267.032 32.2109C274.695 32.2109 281.19 33.9822 286.529 37.5247C291.972 41.0672 296.096 45.6655 298.923 51.3312C301.843 56.8913 303.304 62.815 303.304 69.0907V73.947H232.127V69.3957H300.745L298.783 70.9089C298.783 64.5394 297.521 58.7681 295.01 53.6068C292.486 48.4455 288.865 44.3517 284.122 41.3136C279.391 38.2755 273.691 36.7623 267.044 36.7623C259.789 36.7623 253.691 38.4866 248.762 41.9236C243.926 45.3605 240.246 49.8649 237.734 55.425C235.316 60.9851 234.101 67.0614 234.101 73.642C234.101 80.2227 235.316 86.5452 237.734 92.3048C240.258 97.9705 243.984 102.569 248.914 106.111C253.948 109.654 260.303 111.425 267.955 111.425C276.214 111.425 282.861 109.501 287.907 105.654C292.942 101.712 296.073 96.9499 297.276 91.3898H302.112C301.107 96.1406 299.086 100.399 296.061 104.141C293.035 107.789 289.157 110.663 284.426 112.786C279.788 114.909 274.298 115.976 267.955 115.976L267.943 116Z"/><path d="M140.391 113.56V34.6505H144.316V66.2165H142.505C142.505 59.7414 143.661 53.9702 145.986 48.9144C148.299 43.8587 151.675 39.8587 156.114 36.9262C160.647 33.9936 166.242 32.5273 172.889 32.5273H173.193C183.064 32.5273 190.517 35.6124 195.563 41.7825C200.703 47.9526 203.273 56.0933 203.273 66.2165V113.56H198.437V64.9966C198.437 56.7033 196.217 49.9702 191.79 44.8089C187.456 39.6476 181.113 37.0669 172.749 37.0669C164.385 37.0669 157.586 39.6945 152.645 44.9614C147.703 50.2282 145.239 57.1021 145.239 65.5948V113.548H140.402L140.391 113.56Z"/></g></g></svg></div>`;
+  const rv = (n, cls = "") => `<figure class="rive${cls}" data-riv="${n}"><canvas role="img" aria-label="${alt}"></canvas></figure>`;
+  if (part === "timon") return `<div class="rive-grid small">${["saludando", "pensando", "pointing", "telescopio", "festejando"].map(n => rv("timon-" + n)).join("")}</div>`;
+  if (part === "dg") return `<div class="rive-grid large">${["doctor-genius", "blog", "framework", "marketing"].map(n => rv("dg-" + n)).join("")}
+    <figure class="rive wide" data-riv="dg-about-us" data-tap><div class="box"><img src="rive/dg-about-us.jpg" alt="${alt}" loading="lazy"><canvas role="img" aria-label="${alt}"></canvas><button type="button" class="tap"><span>${UI[lang].play}</span></button></div></figure></div>`;
+  if (part === "cards") return `<div class="mock-stage"><button type="button" class="deck" aria-label="${UI[lang].card}">${["open", "50p", "1", "3", "5", "18"].map((n, i) =>
+    `<span class="card3d" style="--p:${i}"><img class="f" src="${d}card-${n}-front.jpg" alt="${alt}"><img class="b" src="${d}card-${n}-back.jpg" alt=""></span>`).join("")}</button></div>`;
+  if (part === "landing") return `<div class="mock-stage">${screen("browser", "landing")}</div>`;
+  if (part === "email") return `<div class="mock-stage">${screen("mail", "email")}</div>`;
+  return `<div class="mockups">
+    <div class="mock-stage">${screen("browser", "landing")}</div>
+    <div class="mock-grid social"><figure class="tall">${img("2")}</figure>${img("post-2")}${img("post-6")}
+      <div class="rot">${["post-1", "post-5", "webinar"].map(img).join("")}</div>
+      <div class="rot">${["post-4", "post-3", "post-7"].map(img).join("")}</div></div>
+    <div class="mock-grid banners">${["banner-1", "banner-2", "banner-3", "banner-4"].map(img).join("")}</div>
+    <figure class="shot sheet">${img("infographic")}</figure>
+  </div>`;
+}
+
+function renderCase(i) {
+  const p = P[i], t = p[lang], u = UI[lang];
+  const list = imgsOf(p);
+  const shot = (src, wide) => `<figure class="shot${wide ? " wide" : ""}"><img src="${src}" alt="${esc(p.client)}" loading="lazy"></figure>`;
+  let html = `<header class="case-head">
+      <div class="kicker"><span class="num">${pad(i + 1)} / ${pad(P.length)}</span><span class="label">${esc(p.client)} · ${esc(t.field)}</span></div>
+      <h2 id="case-title">${esc(t.title)}</h2>
+    </header>
+    <div class="overview">
+      <div class="paras">${t.overview.map(x => `<p>${esc(x)}</p>`).join("")}</div>
+      <dl class="facts">${t.facts.map(([k, v]) => `<div><dt>${u[k]}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    </div>`;
+  // hero: a drawn mockup in place of the first image, which then is not shown.
+  if (p.hero) html += mockupsHTML(p, p.hero);
+  else if (list[0]) html += shot(list[0], true);
+  if (p.video) html += `<figure class="shot wide"><video src="${p.video}" poster="${p.poster}" controls playsinline preload="metadata"></video></figure>`;
+  let k = 1;
+  // sectionShots: undefined = next image under each section; false = none;
+  // { sectionNumber: imageNumber } = only those, the rest go to the gallery.
+  const picked = p.sectionShots ? Object.values(p.sectionShots) : [];
+  (t.sections || []).forEach((s, si) => {
+    html += `<section class="section"><span class="label">${esc(s.n)}</span><h3>${esc(s.title)}</h3>
+      ${s.paras ? `<div class="paras">${s.paras.map(x => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
+      ${s.items ? `<div class="items">${s.items.map(([key, h, d]) => `<div class="item"><span class="k">${esc(key)}</span>${d ? `<span class="h">${esc(h)}</span><p>${esc(d)}</p>` : `<p>${esc(h)}</p>`}</div>`).join("")}</div>` : ""}
+    </section>`;
+    if (p.sectionShots === undefined) { if (list[k]) { html += shot(list[k], true); k++; } }
+    else if (p.sectionShots && p.sectionShots[si + 1]) html += shot(list[p.sectionShots[si + 1] - 1], true);
+    // mockups: { sectionNumber: part or [parts] } = drawn mockups after that section.
+    if (p.mockups && p.mockups[si + 1]) html += [].concat(p.mockups[si + 1]).map(part => mockupsHTML(p, part)).join("");
+  });
+  if (t.outcome) html += `<div class="outcome"><span class="label">${u.outcome}</span><p>${esc(t.outcome)}</p></div>`;
+  // galleryOrder: image numbers in the order the gallery shows them.
+  const rest = p.galleryOrder ? p.galleryOrder.map(n => list[n - 1]) : list.slice(k).filter((_, j) => !picked.includes(k + j + 1));
+  // galleryFill: paired images crop to a square, so no blank strip shows.
+  // galleryCols: column widths in proportion to each image's width at a shared height, so a pair ends level.
+  if (rest.length) html += `<div class="gallery${p.galleryFill ? " fill" : ""}"${p.galleryCols ? ` style="--cols: ${p.galleryCols}"` : ""}>${rest.map((s, j) => shot(s, rest.length % 2 === 1 && j === rest.length - 1)).join("")}</div>`;
+  const n = P[(i + 1) % P.length];
+  html += `<button type="button" class="next" id="case-next"><span class="label">${u.next}</span><span class="h">${esc(n.client)} →</span></button>`;
+  body.innerHTML = html;
+  document.getElementById("case-crumb").textContent = `${pad(i + 1)} · ${p.client}`;
+  document.getElementById("case-close").textContent = u.close;
+  document.getElementById("case-next").addEventListener("click", () => { location.hash = n.id; });
+  riveSetup();
+}
+
+// Rive: the runtime (rive/rive.js + rive.wasm) loads only when a case with animations opens,
+// each .riv only when its tile scrolls into view; out of view it pauses.
+let riveLib = null, riveAll = [], riveSeen = null, riveTimers = [];
+const RIVE_REPLAY = ["dg-doctor-genius", "dg-blog", "dg-framework"];
+function riveLoad() {
+  return riveLib || (riveLib = new Promise((ok, fail) => {
+    const s = document.createElement("script"); s.src = "rive/rive.js";
+    s.onload = () => { rive.RuntimeLoader.setWasmUrl("rive/rive.wasm"); ok(rive); }; s.onerror = fail;
+    document.head.appendChild(s);
+  }));
+}
+function riveStop() {
+  if (riveSeen) riveSeen.disconnect();
+  riveAll.forEach(r => r.cleanup()); riveAll = [];
+  riveTimers.forEach(clearInterval); riveTimers = [];
+}
+function riveStart(fig) {
+  if (fig.r) return;
+  fig.r = true;
+  // each .riv ships as rive/<name>.json, { riv: base64 }, since the artifact host serves no .riv
+  Promise.all([riveLoad(), fetch(`rive/${fig.dataset.riv}.json`).then(x => x.json())]).then(([R, j]) => {
+    if (!fig.isConnected) return;
+    const r = new R.Rive({ buffer: Uint8Array.from(atob(j.riv), ch => ch.charCodeAt(0)).buffer, canvas: fig.querySelector("canvas"), autoplay: !reduce,
+      stateMachines: "State Machine 1", layout: new R.Layout({ fit: R.Fit.Contain }),
+      onLoad: () => { r.resizeDrawingSurfaceToCanvas(); const img = fig.querySelector("img"); if (img) img.remove(); } });
+    fig.rv = r; riveAll.push(r);
+    // these only move on their intro, so it replays while the tile is in view and not hovered
+    if (!reduce && RIVE_REPLAY.includes(fig.dataset.riv)) riveTimers.push(setInterval(() => {
+      if (fig.seen && !fig.matches(":hover")) r.reset({ stateMachines: "State Machine 1", autoplay: true });
+    }, 6000));
+  });
+}
+function riveSetup() {
+  riveStop();
+  const figs = [...body.querySelectorAll(".rive")];
+  if (!figs.length) return;
+  riveSeen = new IntersectionObserver(es => es.forEach(e => {
+    const fig = e.target; fig.seen = e.isIntersecting;
+    if (e.isIntersecting) { if ("tap" in fig.dataset && !fig.r) return; riveStart(fig); if (fig.rv && !reduce) fig.rv.play(); }
+    else if (fig.rv) fig.rv.pause();
+  }), { root: dlg, rootMargin: "200px 0px" });
+  figs.forEach(f => riveSeen.observe(f));
+  body.querySelectorAll(".rive .tap").forEach(b => b.addEventListener("click", () => { const fig = b.closest(".rive"); b.remove(); riveStart(fig); }));
+}
+
+function openFromHash() {
+  const i = P.findIndex(p => p.id === location.hash.slice(1));
+  if (i < 0) {
+    if (dlg.open) { dlg.close(); document.documentElement.style.overflow = ""; riveStop(); }
+    if (current >= 0) { const c = document.getElementById("card-" + P[current].id); if (c) c.focus({ preventScroll: true }); }
+    current = -1; return;
+  }
+  current = i; renderCase(i);
+  if (!dlg.open) { dlg.showModal(); document.documentElement.style.overflow = "hidden"; }
+  dlg.scrollTop = 0;
+}
+function closeCase() {
+  if (location.hash) history.pushState(null, "", location.pathname + location.search);
+  openFromHash();
+}
+document.getElementById("case-close").addEventListener("click", closeCase);
+dlg.addEventListener("cancel", e => { e.preventDefault(); closeCase(); });
+addEventListener("hashchange", openFromHash);
+
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem("rb-lang", l); } catch (e) {}
+  document.documentElement.lang = l;
+  const u = UI[l];
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = u[el.dataset.t]; });
+  document.getElementById("hero-title").innerHTML = u.hero;
+  document.getElementById("contact-title").innerHTML = u.contact;
+  document.getElementById("cv-link").href = u.cv;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  renderGrid();
+  if (dlg.open && current >= 0) renderCase(current);
+  bindPills();
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+/* Card deck: a click, or every few seconds, turns the front card; the next one sends it behind. */
+function stepDeck(deck) {
+  const cards = [...deck.children].sort((a, b) => a.style.getPropertyValue("--p") - b.style.getPropertyValue("--p"));
+  if (!cards[0].classList.contains("flip")) { cards[0].classList.add("flip"); return; }
+  cards[0].classList.remove("flip");
+  cards.forEach((c, i) => c.style.setProperty("--p", i === 0 ? cards.length - 1 : i - 1));
+}
+document.addEventListener("click", e => { const d = e.target.closest(".deck"); if (d) { d.dataset.touched = 1; stepDeck(d); } });
+setInterval(() => { if (!reduce) document.querySelectorAll(".deck:not([data-touched])").forEach(stepDeck); }, 1800);
+
+/* Mockup arrows: each one moves the screen most of a view; it greys out at that end. */
+document.addEventListener("click", e => {
+  const b = e.target.closest(".arrows button"); if (!b) return;
+  const sc = b.closest(".browser").querySelector(".screen");
+  sc.scrollBy({ top: b.dataset.dir * sc.clientHeight * .8, behavior: reduce ? "auto" : "smooth" });
+});
+document.addEventListener("scroll", e => {
+  const sc = e.target; if (!(sc instanceof Element) || !sc.matches(".screen")) return;
+  const [up, down] = sc.parentElement.querySelectorAll(".arrows button");
+  up.disabled = sc.scrollTop < 2; down.disabled = sc.scrollTop + sc.clientHeight > sc.scrollHeight - 2;
+}, true);
+
+/* Mouse: the lilac glow trails the cursor; the pills lean toward it. */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const hero = document.querySelector(".hero"), glow = document.getElementById("glow");
+let gx = innerWidth * .45, gy = -innerHeight * .1, tx = gx, ty = gy, mx = -1e4, my = -1e4, pills = [];
+function bindPills() { pills = [...document.querySelectorAll(".hero .pill")]; }
+hero.addEventListener("pointermove", e => {
+  const r = hero.getBoundingClientRect();
+  tx = e.clientX - r.left - glow.offsetWidth / 2; ty = e.clientY - r.top - glow.offsetHeight / 2;
+  mx = e.clientX; my = e.clientY;
+});
+hero.addEventListener("pointerleave", () => { mx = my = -1e4; });
+function frame() {
+  if (!reduce) {
+    gx += (tx - gx) * .08; gy += (ty - gy) * .08;
+    glow.style.transform = `translate(${gx}px, ${gy}px)`;
+    if (fine) pills.forEach(el => {
+      const r = el.getBoundingClientRect();
+      const dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
+      const d = Math.hypot(dx, dy), f = d < 260 ? (1 - d / 260) : 0;
+      el.style.transform = `translate(${dx * f * .12}px, ${dy * f * .12}px) rotate(${dx * f * .01}deg)`;
+    });
+  }
+  requestAnimationFrame(frame);
+}
+
+setLang(lang);
+openFromHash();
+requestAnimationFrame(frame);
+</script>
+
+</body>
+</html>
